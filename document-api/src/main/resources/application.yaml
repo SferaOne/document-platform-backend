@@ -1,0 +1,15 @@
+server:
+  port: 8080
+document:
+  scenarios-dir: ${SCENARIOS_DIR:scenarios}
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+spring:
+  datasource:
+    url: ${DOCUMENT_DB_URL:jdbc:postgresql://172.18.0.1:7678/document_platform}
+    username: ${DOCUMENT_DB_USER:postgres}
+    password: ${DOCUMENT_DB_PASSWORD:postgres}
+  flyway:
+    enabled: false

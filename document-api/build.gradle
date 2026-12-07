@@ -1,0 +1,31 @@
+import org.springframework.boot.gradle.plugin.SpringBootPlugin
+
+plugins { id 'org.springframework.boot' }
+dependencies {
+    implementation platform(SpringBootPlugin.BOM_COORDINATES)
+    implementation project(':layout-processing'); implementation project(':document-composition');
+    implementation project(':renderer-docx'); implementation project(':renderer-pdf')
+    implementation 'org.apache.poi:poi-ooxml:5.4.1';
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-jdbc'
+    implementation 'org.flywaydb:flyway-core'
+    implementation 'org.flywaydb:flyway-database-postgresql'
+    runtimeOnly 'org.postgresql:postgresql'
+    implementation platform('software.amazon.awssdk:bom:2.25.70')
+    implementation 'software.amazon.awssdk:s3'
+    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.8.13'
+}
+tasks.named('bootJar') {
+    archiveFileName = 'document-platform-poc.jar'
+    manifest {
+        attributes('Implementation-Version': project.version,
+                'Build-Time': new Date().format('yyyy-MM-dd HH:mm:ss'))
+    }
+}
+tasks.register('runScenarios', JavaExec) {
+    group = 'verification'; description = 'Run every YAML scenario and save DM, PDF, DOCX'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'io.mioasis.document.api.ScenarioRunner'
+    workingDir = rootProject.projectDir
+    args rootProject.file('scenarios').absolutePath, rootProject.file('build/scenario-results').absolutePath
+}

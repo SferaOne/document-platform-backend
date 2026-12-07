@@ -1,0 +1,4 @@
+rootProject.name = 'document-platform-poc'
+include 'document-model','layout-processing','document-composition','renderer-docx','renderer-pdf','document-api'
+include 'yaml-template-engine'
+project(':yaml-template-engine').projectDir = file('jinja2/mioasis-yaml')

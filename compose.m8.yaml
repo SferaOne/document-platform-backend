@@ -1,0 +1,18 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: document_platform
+      POSTGRES_USER: document_platform
+      POSTGRES_PASSWORD: document_platform
+    ports:
+      - "5432:5432"
+    volumes:
+      - document-platform-pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U document_platform -d document_platform"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+volumes:
+  document-platform-pg:

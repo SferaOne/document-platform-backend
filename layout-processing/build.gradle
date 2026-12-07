@@ -1,0 +1,5 @@
+dependencies {
+    api project(':document-model')
+    implementation project(':yaml-template-engine')
+    implementation 'com.hubspot.jinjava:jinjava:2.7.4'
+}

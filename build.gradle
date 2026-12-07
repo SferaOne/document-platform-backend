@@ -1,0 +1,13 @@
+plugins { id 'org.springframework.boot' version '3.5.7' apply false }
+allprojects { repositories { mavenCentral() } }
+subprojects {
+    apply plugin: 'java-library'
+    version = '0.9-M0'
+    java { toolchain { languageVersion = JavaLanguageVersion.of(21) } }
+    tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+    tasks.withType(Test).configureEach { useJUnitPlatform() }
+    dependencies {
+        testImplementation 'org.junit.jupiter:junit-jupiter:5.12.2';
+        testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    }
+}

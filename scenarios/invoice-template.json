@@ -1,0 +1,1069 @@
+{
+  "data": {
+    "report_data": {
+      "id": 254899,
+      "stamp": "templates/stamp.png",
+      "summa": "217 000.00",
+      "ord_id": 582300,
+      "bank_ue": "PJS SCBP \"Primsotsbank\"",
+      "comment": "TCKU3526807",
+      "records": [
+        {
+          "npp": "1",
+          "count": "1",
+          "price": "158 000.00",
+          "amount": "158 000.00",
+          "measure": "",
+          "description": "Организация железнодорожной перевозки по маршруту порт Владивосток, РФ - жд. станция г.Москва Купавна, МСК"
+        },
+        {
+          "npp": "2",
+          "count": "1",
+          "price": "59 000.00",
+          "amount": "59 000.00",
+          "measure": "",
+          "description": "Организация автомобильной перевозки по маршруту жд. станция г.Москва Купавна, МСК - Подольск"
+        }
+      ],
+      "tax_sum": "0",
+      "bank_bik": "045004799",
+      "cont_num": "TCKU3526807",
+      "contract": "ТВ-6320 от 25.01.2023",
+      "director": "Пак В.И.",
+      "full_sum": "217 000.00",
+      "gds_name": "Автозапчасти",
+      "tax_name": "0 %",
+      "bank_name": "СИБИРСКИЙ ФИЛИАЛ АО \"РАЙФФАЙЗЕНБАНК\", г.НОВОСИБИРСК",
+      "buhgalter": "",
+      "valid_inv": "",
+      "company_id": 9910,
+      "ks_account": "30101810300000000799",
+      "account_num": "40702810007000069348",
+      "client_name": "ООО \"МРСВ\", ИНН 7729668494, КПП 773001001, г Москва, ул Студенческая, д 26, помещ I офис 11",
+      "company_inn": "2540257156",
+      "company_kpp": "253601001",
+      "invoice_num": "255493",
+      "company_name": "ТРАМИС ВОСТОК ООО, ИНН 2540257156, КПП 253601001, 690001, Приморский край, Г.О. ВЛАДИВОСТОКСКИЙ, Г ВЛАДИВОСТОК, УЛ СВЕТЛАНСКАЯ, Д. 83, ОФИС 301",
+      "invoice_date": "07.04.2024",
+      "payment_note": "",
+      "percent_cbrf": "",
+      "client_name_2": "ООО \"МРСВ\", ИНН 7729668494, КПП 773001001, г Москва, ул Студенческая, д 26, помещ I офис 11",
+      "company_fname": "ОБЩЕСТВО С ОГРАНИЧЕННОЙ ОТВЕТСТВЕННОСТЬЮ \"ТРАМИС ВОСТОК\"",
+      "company_sname": "ТРАМИС ВОСТОК ООО",
+      "summa_comment": "Всего наименований 2, на сумму 217 000.00 руб.",
+      "account_num_ue": "40702810007000069348",
+      "bank_swiftcode": "PRMTRU8V",
+      "company_name_2": "ТРАМИС ВОСТОК ООО, ИНН 2540257156, КПП 253601001, 690001, Приморский край, Г.О. ВЛАДИВОСТОКСКИЙ, Г ВЛАДИВОСТОК, УЛ СВЕТЛАНСКАЯ, Д. 83, ОФИС 301",
+      "is_auto_create": true,
+      "full_summa_text": "Двести семьнадцать тысяч  рублeй 00 копeeк",
+      "is_cash_payment": false,
+      "is_cbrf_payment": ""
+    }
+  },
+  "meta": {},
+  "style": {},
+  "assets": {
+    "templates/stamp.png": "data:image/png;base64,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"
+  },
+  "canvas": {
+    "size": "A4",
+    "margins": {
+      "topMm": 15,
+      "leftMm": 15,
+      "rightMm": 15,
+      "bottomMm": 15
+    },
+    "orientation": "portrait"
+  },
+  "layout": {
+    "type": "section",
+    "children": [
+      {
+        "rows": [
+          {
+            "cells": [
+              {
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "format": {
+                      "align": "left",
+                      "spaceAfterMm": 2
+                    },
+                    "content": [
+                      {
+                        "style": {
+                          "fontSizePt": 10
+                        },
+                        "value": "{{ data.report_data.bank_name }}"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "paragraph",
+                    "format": {
+                      "align": "left",
+                      "spaceAfterMm": 2
+                    },
+                    "content": [
+                      {
+                        "style": {
+                          "fontSizePt": 8
+                        },
+                        "value": "Банк получателя"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "children": [
+                  {
+                    "rows": [
+                      {
+                        "cells": [
+                          {
+                            "children": [
+                              {
+                                "type": "paragraph",
+                                "format": {
+                                  "align": "left",
+                                  "spaceAfterMm": 2
+                                },
+                                "content": [
+                                  {
+                                    "style": {
+                                      "fontSizePt": 10
+                                    },
+                                    "value": "БИК"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "children": [
+                              {
+                                "type": "paragraph",
+                                "format": {
+                                  "align": "right",
+                                  "spaceAfterMm": 2
+                                },
+                                "content": [
+                                  {
+                                    "style": {
+                                      "fontSizePt": 10
+                                    },
+                                    "value": "{{ data.report_data.bank_bik }}"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "cells": [
+                          {
+                            "children": [
+                              {
+                                "type": "paragraph",
+                                "format": {
+                                  "align": "left",
+                                  "spaceAfterMm": 2
+                                },
+                                "content": [
+                                  {
+                                    "style": {
+                                      "fontSizePt": 10
+                                    },
+                                    "value": "Сч. №"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "children": [
+                              {
+                                "type": "paragraph",
+                                "format": {
+                                  "align": "right",
+                                  "spaceAfterMm": 2
+                                },
+                                "content": [
+                                  {
+                                    "style": {
+                                      "fontSizePt": 10
+                                    },
+                                    "value": "{{ data.report_data.ks_account }}"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ],
+                    "type": "table",
+                    "format": {
+                      "paddingMm": 1,
+                      "widthMode": "fill",
+                      "borderWidthPt": 0
+                    },
+                    "headerRows": 1
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "cells": [
+              {
+                "children": [
+                  {
+                    "rows": [
+                      {
+                        "cells": [
+                          {
+                            "children": [
+                              {
+                                "type": "paragraph",
+                                "format": {
+                                  "align": "left",
+                                  "spaceAfterMm": 2
+                                },
+                                "content": [
+                                  {
+                                    "style": {
+                                      "fontSizePt": 10
+                                    },
+                                    "value": "ИНН {{ data.report_data.company_inn }}"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "children": [
+                              {
+                                "type": "paragraph",
+                                "format": {
+                                  "align": "left",
+                                  "spaceAfterMm": 2
+                                },
+                                "content": [
+                                  {
+                                    "style": {
+                                      "fontSizePt": 10
+                                    },
+                                    "value": "КПП {{ data.report_data.company_kpp }}"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "cells": [
+                          {
+                            "colSpan": 2,
+                            "children": [
+                              {
+                                "type": "paragraph",
+                                "format": {
+                                  "align": "left",
+                                  "spaceAfterMm": 2
+                                },
+                                "content": [
+                                  {
+                                    "style": {
+                                      "fontSizePt": 10
+                                    },
+                                    "value": "{{ data.report_data.company_sname }}"
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "paragraph",
+                                "format": {
+                                  "align": "left",
+                                  "spaceAfterMm": 2
+                                },
+                                "content": [
+                                  {
+                                    "style": {
+                                      "fontSizePt": 8
+                                    },
+                                    "value": "Получатель"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ],
+                    "type": "table",
+                    "format": {
+                      "paddingMm": 1,
+                      "widthMode": "fill",
+                      "borderWidthPt": 0
+                    },
+                    "headerRows": 0
+                  }
+                ]
+              },
+              {
+                "children": [
+                  {
+                    "rows": [
+                      {
+                        "cells": [
+                          {
+                            "children": [
+                              {
+                                "type": "paragraph",
+                                "format": {
+                                  "align": "left",
+                                  "spaceAfterMm": 2
+                                },
+                                "content": [
+                                  {
+                                    "style": {
+                                      "fontSizePt": 10
+                                    },
+                                    "value": "Сч. №"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "children": [
+                              {
+                                "type": "paragraph",
+                                "format": {
+                                  "align": "right",
+                                  "spaceAfterMm": 2
+                                },
+                                "content": [
+                                  {
+                                    "style": {
+                                      "fontSizePt": 10
+                                    },
+                                    "value": "{{ data.report_data.account_num }}"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ],
+                    "type": "table",
+                    "format": {
+                      "paddingMm": 1,
+                      "widthMode": "fill",
+                      "borderWidthPt": 0
+                    },
+                    "headerRows": 0
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "type": "table",
+        "format": {
+          "paddingMm": 1,
+          "widthMode": "fill",
+          "borderWidthPt": 0.5
+        },
+        "headerRows": 1
+      },
+      {
+        "type": "paragraph",
+        "format": {
+          "align": "center",
+          "spaceAfterMm": 2,
+          "spaceBeforeMm": 2
+        },
+        "content": [
+          {
+            "style": {
+              "bold": true,
+              "fontSizePt": 10
+            },
+            "value": "Счет № {{ data.report_data.invoice_num }} от {{ data.report_data.invoice_date }}"
+          }
+        ]
+      },
+      {
+        "rows": [
+          {
+            "cells": [
+              {
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "format": {
+                      "align": "left",
+                      "spaceAfterMm": 2
+                    },
+                    "content": [
+                      {
+                        "style": {
+                          "fontSizePt": 9
+                        },
+                        "value": "Поставщик\n(Исполнитель):"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "format": {
+                      "align": "left",
+                      "spaceAfterMm": 2
+                    },
+                    "content": [
+                      {
+                        "style": {
+                          "fontSizePt": 9
+                        },
+                        "value": "{{ data.report_data.company_name }}"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "cells": [
+              {
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "format": {
+                      "align": "left",
+                      "spaceAfterMm": 2
+                    },
+                    "content": [
+                      {
+                        "style": {
+                          "fontSizePt": 9
+                        },
+                        "value": "Покупатель\n(Заказчик):"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "format": {
+                      "align": "left",
+                      "spaceAfterMm": 2
+                    },
+                    "content": [
+                      {
+                        "style": {
+                          "fontSizePt": 9
+                        },
+                        "value": "{{ data.report_data.client_name }}"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "cells": [
+              {
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "format": {
+                      "align": "left",
+                      "spaceAfterMm": 2
+                    },
+                    "content": [
+                      {
+                        "style": {
+                          "fontSizePt": 9
+                        },
+                        "value": "Основание:"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "format": {
+                      "align": "left",
+                      "spaceAfterMm": 2
+                    },
+                    "content": [
+                      {
+                        "style": {
+                          "fontSizePt": 9
+                        },
+                        "value": "Договор № {{ data.report_data.contract }} // {{ data.report_data.contract_cur }}"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "type": "table",
+        "format": {
+          "paddingMm": 1,
+          "widthMode": "fixed",
+          "borderWidthPt": 0
+        },
+        "headerRows": 0,
+        "columnWidthsMm": [
+          35,
+          145
+        ]
+      },
+      {
+        "rows": [
+          {
+            "cells": [
+              {
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "format": {
+                      "align": "center",
+                      "spaceAfterMm": 2
+                    },
+                    "content": [
+                      {
+                        "style": {
+                          "bold": true,
+                          "fontSizePt": 8
+                        },
+                        "value": "№"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "format": {
+                      "align": "center",
+                      "spaceAfterMm": 2
+                    },
+                    "content": [
+                      {
+                        "style": {
+                          "bold": true,
+                          "fontSizePt": 8
+                        },
+                        "value": "Наименование работ, услуг"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "format": {
+                      "align": "center",
+                      "spaceAfterMm": 2
+                    },
+                    "content": [
+                      {
+                        "style": {
+                          "bold": true,
+                          "fontSizePt": 8
+                        },
+                        "value": "Кол-вo"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "format": {
+                      "align": "center",
+                      "spaceAfterMm": 2
+                    },
+                    "content": [
+                      {
+                        "style": {
+                          "bold": true,
+                          "fontSizePt": 8
+                        },
+                        "value": "Ед"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "format": {
+                      "align": "center",
+                      "spaceAfterMm": 2
+                    },
+                    "content": [
+                      {
+                        "style": {
+                          "bold": true,
+                          "fontSizePt": 8
+                        },
+                        "value": "Цена"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "format": {
+                      "align": "center",
+                      "spaceAfterMm": 2
+                    },
+                    "content": [
+                      {
+                        "style": {
+                          "bold": true,
+                          "fontSizePt": 8
+                        },
+                        "value": "Сумма"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "as": "item",
+            "body": [
+              {
+                "cells": [
+                  {
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "format": {
+                          "align": "center",
+                          "spaceAfterMm": 2
+                        },
+                        "content": [
+                          {
+                            "style": {
+                              "fontSizePt": 8
+                            },
+                            "value": "{{ item.npp }}"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "format": {
+                          "align": "left",
+                          "spaceAfterMm": 2
+                        },
+                        "content": [
+                          {
+                            "style": {
+                              "fontSizePt": 8
+                            },
+                            "value": "{{ item.description }}"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "format": {
+                          "align": "center",
+                          "spaceAfterMm": 2
+                        },
+                        "content": [
+                          {
+                            "style": {
+                              "fontSizePt": 8
+                            },
+                            "value": "{{ item.count }}"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "format": {
+                          "align": "center",
+                          "spaceAfterMm": 2
+                        },
+                        "content": [
+                          {
+                            "style": {
+                              "fontSizePt": 8
+                            },
+                            "value": "{{ item.count }}"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "format": {
+                          "align": "right",
+                          "spaceAfterMm": 2
+                        },
+                        "content": [
+                          {
+                            "style": {
+                              "fontSizePt": 8
+                            },
+                            "value": "{{ item.price }}"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "format": {
+                          "align": "right",
+                          "spaceAfterMm": 2
+                        },
+                        "content": [
+                          {
+                            "style": {
+                              "fontSizePt": 8
+                            },
+                            "value": "{{ item.amount }}"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "each": "data.report_data.records",
+            "type": "for"
+          }
+        ],
+        "type": "table",
+        "format": {
+          "paddingMm": 1,
+          "widthMode": "fixed",
+          "borderWidthPt": 0.5
+        },
+        "headerRows": 0,
+        "columnWidthsMm": [
+          10,
+          100,
+          15,
+          15,
+          20,
+          20
+        ]
+      },
+      {
+        "rows": [
+          {
+            "cells": [
+              {
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "format": {
+                      "align": "right",
+                      "spaceAfterMm": 2
+                    },
+                    "content": [
+                      {
+                        "style": {
+                          "fontSizePt": 8
+                        },
+                        "value": "Итого:"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "format": {
+                      "align": "right",
+                      "spaceAfterMm": 2
+                    },
+                    "content": [
+                      {
+                        "style": {
+                          "fontSizePt": 8
+                        },
+                        "value": "{{ data.report_data.summa }}"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "cells": [
+              {
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "format": {
+                      "align": "right",
+                      "spaceAfterMm": 2
+                    },
+                    "content": [
+                      {
+                        "style": {
+                          "fontSizePt": 8
+                        },
+                        "value": "В том числе НДС:"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "format": {
+                      "align": "right",
+                      "spaceAfterMm": 2
+                    },
+                    "content": [
+                      {
+                        "style": {
+                          "fontSizePt": 8
+                        },
+                        "value": "{{ data.report_data.tax_sum }}"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "cells": [
+              {
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "format": {
+                      "align": "right",
+                      "spaceAfterMm": 2
+                    },
+                    "content": [
+                      {
+                        "style": {
+                          "fontSizePt": 8
+                        },
+                        "value": "Всего к оплате:"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "format": {
+                      "align": "right",
+                      "spaceAfterMm": 2
+                    },
+                    "content": [
+                      {
+                        "style": {
+                          "fontSizePt": 8
+                        },
+                        "value": "{{ data.report_data.full_sum }}"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "type": "table",
+        "format": {
+          "paddingMm": 1,
+          "widthMode": "fixed",
+          "borderWidthPt": 0
+        },
+        "headerRows": 0,
+        "columnWidthsMm": [
+          140,
+          40
+        ]
+      },
+      {
+        "type": "paragraph",
+        "format": {
+          "align": "justify",
+          "spaceAfterMm": 2
+        },
+        "content": [
+          {
+            "style": {
+              "fontSizePt": 8
+            },
+            "value": "{{ data.report_data.summa_comment }}"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "format": {
+          "align": "justify",
+          "spaceAfterMm": 2
+        },
+        "content": [
+          {
+            "style": {
+              "fontSizePt": 8
+            },
+            "value": "Сумма прописью:  {{ data.report_data.full_summa_text }}"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "format": {
+          "align": "justify",
+          "spaceAfterMm": 2
+        },
+        "content": [
+          {
+            "style": {
+              "bold": true,
+              "fontSizePt": 8
+            },
+            "value": "Внимание!"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "format": {
+          "align": "justify",
+          "spaceAfterMm": 0,
+          "spaceBeforeMm": 0,
+          "firstLineIndentMm": 5
+        },
+        "content": [
+          {
+            "style": {
+              "fontSizePt": 8
+            },
+            "value": "Оплата данного счета означает согласие с условиями поставки товара."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "format": {
+          "align": "left",
+          "spaceAfterMm": 0,
+          "spaceBeforeMm": 0,
+          "firstLineIndentMm": 5
+        },
+        "content": [
+          {
+            "style": {
+              "fontSizePt": 8
+            },
+            "value": "Уведомление об оплате обязательно, в противном случае не гарантируется наличие товара на складе."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "format": {
+          "align": "justify",
+          "spaceAfterMm": 0,
+          "firstLineIndentMm": 5
+        },
+        "content": [
+          {
+            "style": {
+              "fontSizePt": 8
+            },
+            "value": "Товар отпускается по факту прихода денег на р/с Поставщика, самовывозом, при наличии доверенности и \nпаспорта."
+          }
+        ]
+      },
+      {
+        "src": "{{ data.report_data.stamp }}",
+        "type": "image",
+        "format": {
+          "widthMm": 57,
+          "heightMm": 57,
+          "placement": {
+            "anchor": "page",
+            "vertical": {
+              "align": "center"
+            },
+            "horizontal": {
+              "align": "center"
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resources": {}
+}

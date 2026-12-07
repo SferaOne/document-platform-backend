@@ -1,0 +1,1 @@
+dependencies { api project(':document-model'); implementation 'org.apache.xmlgraphics:fop:2.11' }
