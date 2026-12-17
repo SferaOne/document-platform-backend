@@ -1,6 +1,6 @@
 package io.mioasis.document.api.templates;
 
-import org.springframework.dao.DuplicateKeyException;
+import io.mioasis.document.api.text.TextToolException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
@@ -8,6 +8,8 @@ import java.util.Map;
 
 @RestControllerAdvice(assignableTypes=TemplateController.class)
 public class TemplateExceptionHandler {
+ @ExceptionHandler(TextToolException.class)
+ public ResponseEntity<?> toolUnavailable(TextToolException e){return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(Map.of("code",e.code(),"message",message(e)));}
  @ExceptionHandler(IllegalArgumentException.class)
  public ResponseEntity<?> badInput(IllegalArgumentException e){return ResponseEntity.unprocessableEntity().body(Map.of("code",code(e),"message",message(e)));}
  @ExceptionHandler(IllegalStateException.class)

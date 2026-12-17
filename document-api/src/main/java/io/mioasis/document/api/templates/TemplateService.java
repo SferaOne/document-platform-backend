@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import io.mioasis.document.api.SourceLayoutValidator;
 import io.mioasis.document.api.ScenarioRepository;
 import io.mioasis.document.model.Json;
+import io.mioasis.document.layout.TextTemplateProcessor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.nio.charset.StandardCharsets;
@@ -58,12 +59,24 @@ public class TemplateService {
   return store.versions(id).stream().filter(m->template.activeVersionId().equals(m.get("id"))).findFirst().map(m->store.version(id,((Number)m.get("number")).longValue())).orElseThrow(()->new IllegalStateException("ACTIVE_VERSION_MISSING"));}
  @Transactional public void delete(UUID id,long revision){if(!store.delete(id,revision))throw new IllegalStateException("TEMPLATE_REVISION_CONFLICT");}
  public ScenarioRepository.Scenario asScenario(UUID id,TemplateStore.Version snapshot){
-  JsonNode p=snapshot.payload();ObjectNode template=Json.object();template.put("engine","json-ast");template.set("source",p.get("layout"));template.set("resources",p.path("resources"));
+  JsonNode p=snapshot.payload();
+  if(TemplateFormat.from(p)!=TemplateFormat.JSON)throw new IllegalArgumentException("OPERATION_REQUIRES_JSON_LAYOUT");
+  ObjectNode template=Json.object();template.put("engine","json-ast");template.set("source",p.get("layout"));template.set("resources",p.path("resources"));
   return new ScenarioRepository.Scenario(id.toString()+"-v"+snapshot.number(),template,p.path("data"),p.path("meta"),p.path("style"),p.path("canvas"),p.path("assets"));
  }
  public static void validatePayload(JsonNode p){
-  if(p==null||!p.isObject()||!p.path("layout").isObject())throw new IllegalArgumentException("TEMPLATE_PAYLOAD_INVALID: layout object required");
+  if(p==null||!p.isObject())throw new IllegalArgumentException("TEMPLATE_PAYLOAD_INVALID: object required");
   for(String key:List.of("resources","style","canvas","meta","assets","data"))if(p.has(key)&&!p.get(key).isObject())throw new IllegalArgumentException("TEMPLATE_PAYLOAD_INVALID: "+key+" must be object");
+  var format=TemplateFormat.from(p);
+  if(format!=TemplateFormat.JSON){
+   if(p.has("layout")||!p.path("source").isTextual()||p.path("source").asText().isBlank())
+    throw new IllegalArgumentException("TEMPLATE_PAYLOAD_INVALID: text source required for "+format.id());
+   if(p.path("source").asText().indexOf(0)>=0)
+    throw new IllegalArgumentException("TEMPLATE_PAYLOAD_INVALID: text source contains NUL");
+   TextTemplateProcessor.validateResources(p.path("resources"));
+   return;
+  }
+  if(p.has("source")||!p.path("layout").isObject())throw new IllegalArgumentException("TEMPLATE_PAYLOAD_INVALID: layout object required");
   var issues=new SourceLayoutValidator().inspect(p.path("layout"));
   if(!issues.isEmpty())throw new IllegalArgumentException("TEMPLATE_SOURCE_INVALID: "+issues.get(0).code()+" at "+issues.get(0).path());
   // Ensure includes refer to resources in this immutable publication snapshot.

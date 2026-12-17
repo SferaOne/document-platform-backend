@@ -91,7 +91,7 @@ final class FoTableRenderer implements FoBlockRenderer {
         if (!children.isArray() || children.isEmpty()) {
             context.append("<fo:block/>");
         } else {
-            for (JsonNode child : children) context.intoWidth(Math.max(1,cellWidthMm-padding*2)).render(child);
+            context.intoWidth(Math.max(1, cellWidthMm - padding * 2)).renderSequence(children);
         }
         context.append("</fo:table-cell>");
     }

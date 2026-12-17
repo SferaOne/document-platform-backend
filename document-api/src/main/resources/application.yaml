@@ -12,4 +12,6 @@ spring:
     username: ${DOCUMENT_DB_USER:postgres}
     password: ${DOCUMENT_DB_PASSWORD:postgres}
   flyway:
-    enabled: false
+    enabled: ${DOCUMENT_DB_MIGRATE:false}
+    baseline-on-migrate: ${DOCUMENT_DB_BASELINE_V1:false}
+    baseline-version: 1

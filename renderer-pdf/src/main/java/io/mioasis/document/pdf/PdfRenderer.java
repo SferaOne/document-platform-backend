@@ -5,9 +5,9 @@ import org.apache.fop.apps.Fop;
 import org.apache.fop.apps.FopFactory;
 import org.apache.fop.apps.MimeConstants;
 
-import javax.xml.transform.TransformerFactory;
-import javax.xml.transform.sax.SAXResult;
-import javax.xml.transform.stream.StreamSource;
+import org.xml.sax.InputSource;
+
+import javax.xml.parsers.SAXParserFactory;
 import java.io.ByteArrayOutputStream;
 import java.io.StringReader;
 
@@ -30,13 +30,26 @@ public final class PdfRenderer {
     public byte[] render(DocumentModel documentModel) {
         try (ByteArrayOutputStream out = new ByteArrayOutputStream()) {
             FopFactory factory = PdfFonts.factory();
-            Fop fop = factory.newFop(MimeConstants.MIME_PDF, out);
-            TransformerFactory.newInstance().newTransformer()
-                    .transform(new StreamSource(new StringReader(toFo(documentModel))), new SAXResult(fop.getDefaultHandler()));
+            var layout = documentBuilder.layout(documentModel);
+            if (layout.overlays().isEmpty()) {
+                Fop fop = factory.newFop(MimeConstants.MIME_PDF, out);
+                parseFo(layout.fo(), fop.getDefaultHandler());
+            } else {
+                PdfOverlayLayers.render(factory, layout, out);
+            }
             return out.toByteArray();
         } catch (Exception e) {
             throw new IllegalStateException("PDF_RENDER_ERROR: " + e.getMessage(), e);
         }
+    }
+
+    static void parseFo(String source, org.xml.sax.ContentHandler handler) throws Exception {
+        // FOP's nested font/event parses must remain independent of the FO parser.
+        SAXParserFactory parsers = SAXParserFactory.newInstance();
+        parsers.setNamespaceAware(true);
+        var reader = parsers.newSAXParser().getXMLReader();
+        reader.setContentHandler(handler);
+        reader.parse(new InputSource(new StringReader(source)));
     }
 
     /** Intermediate XSL-FO, also useful for debugging a layout problem without a PDF viewer. */

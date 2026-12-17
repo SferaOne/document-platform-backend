@@ -139,6 +139,23 @@ class FoBlockRendererTest {
         assertTrue(fo.contains("<fo:table-body><fo:table-row>"), fo);
     }
 
+    @Test
+    void rendersPageBoundOverlaysWithExplicitLayerOrder() throws Exception {
+        var root = Json.M.readTree("""
+            {"type":"section","children":[
+              {"type":"paragraph","runs":[{"value":"Text underneath"}]},
+              {"type":"image","src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+               "format":{"widthMm":20,"heightMm":20,"placement":{"mode":"overlay","anchor":"page","zIndex":3}}}
+            ]}
+            """);
+        var dm = new io.mioasis.document.model.DocumentModel("0.3", Json.object(), root, Json.object());
+        var renderer = new PdfRenderer();
+        assertTrue(renderer.toFo(dm).indexOf("dp-image-overlay-0") < renderer.toFo(dm).indexOf("Text underneath"));
+        byte[] pdf = renderer.render(dm);
+        assertEquals("%PDF-", new String(pdf, 0, 5, java.nio.charset.StandardCharsets.US_ASCII));
+        assertTrue(new String(pdf, java.nio.charset.StandardCharsets.ISO_8859_1).contains("/Subtype /Image"));
+    }
+
     private static String render(String json) throws Exception {
         StringBuilder out = new StringBuilder();
         new FoContext(out, FoDispatcher.defaults()).render(Json.M.readTree(json));

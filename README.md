@@ -88,3 +88,7 @@ Fixtures: `scenarios/<name>/layout.yaml`, optional `data.json`, `meta.json`, `st
 ### Ограничения
 
 Экранирование учитывает стиль скаляра: `value: "{{ data.name }}"` (double), `value: '{{ data.name }}'` (single), `value: {{ data.name }}` (plain, выражение должно быть всем значением) и `value: |` + `{{ data.name }}` (block). Произвольная генерация YAML через expression и подстановка в структурные поля не поддерживаются. Стиль наследуется не полностью; геометрия ограничена Canvas и интервалами параграфов. DOCX/PDF не гарантируют пиксельное совпадение.
+
+### Portable Markdown и Typst
+
+Выбор исходного формата, настройка рендереров, миграция PostgreSQL и изменения редактора описаны в [TEXT-TEMPLATE-FORMATS.md](TEXT-TEMPLATE-FORMATS.md).

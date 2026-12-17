@@ -29,7 +29,7 @@ class TemplateRenderingApiTest {
    @Override public TemplateStore.Version active(UUID id){assertEquals(TEMPLATE_ID,id);return VERSION_2;}
    @Override public TemplateStore.Version version(UUID id,long number){assertEquals(TEMPLATE_ID,id);return number==1?VERSION_1:VERSION_2;}
   };
-  return new TemplateController(service);
+  return new TemplateController(service,null);
  }
  @Test void usesActiveSnapshotByDefaultAndExplicitVersionWhenRequested(){
   var api=controller();
@@ -51,8 +51,13 @@ class TemplateRenderingApiTest {
   assertEquals("source+resolved-layout",result.get("checkedStage"));
  }
  @Test void rejectsUnknownFormatBeforeReadingDatabase(){
-  var error=assertThrows(IllegalArgumentException.class,()->controller().render(UUID.randomUUID(),"html",null,Json.object()));
+  var error=assertThrows(IllegalArgumentException.class,()->controller().render(UUID.randomUUID(),"odt",null,Json.object()));
   assertTrue(error.getMessage().contains("RENDER_FORMAT_UNSUPPORTED"));
+ }
+ @Test void stillRendersPdfFromAJsonVersion(){
+  byte[] pdf=controller().render(TEMPLATE_ID,"pdf",1L,Json.object()).getBody();
+  assertNotNull(pdf);
+  assertEquals("%PDF-",new String(pdf,0,5,java.nio.charset.StandardCharsets.US_ASCII));
  }
  @Test void exposesStyleInspectionWithSelectedVersion(){
   var result=(java.util.Map<?,?>)controller().inspectStyles(TEMPLATE_ID,1L);

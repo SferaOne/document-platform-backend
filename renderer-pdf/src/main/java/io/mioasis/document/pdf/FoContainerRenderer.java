@@ -14,7 +14,7 @@ final class FoContainerRenderer implements FoBlockRenderer {
         String direction = block.path("format").path("direction").asText("vertical");
         if (direction.equals("vertical")) {
             context.append("<fo:block>");
-            for (JsonNode child : children) context.render(child);
+            context.renderSequence(children);
             context.append("</fo:block>");
             return;
         }

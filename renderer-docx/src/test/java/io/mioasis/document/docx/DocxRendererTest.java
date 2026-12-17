@@ -231,13 +231,18 @@ class DocxRendererTest {
     void overlappingImagesHaveIndependentZOrderAndPageOffsets() throws Exception {
         String top=image("overlay","none").replace("\"mode\":\"overlay\"", "\"mode\":\"overlay\",\"anchor\":\"page\",\"layer\":\"front\",\"zIndex\":3,\"horizontal\":{\"offsetMm\":30},\"vertical\":{\"offsetMm\":190}");
         String below=image("overlay","none").replace("\"mode\":\"overlay\"", "\"mode\":\"overlay\",\"anchor\":\"page\",\"layer\":\"front\",\"zIndex\":2");
-        try(var document=render("{\"type\":\"section\",\"children\":["+top+","+below+"]}")) {
-            var first=document.getParagraphs().get(0).getCTP().getRArray(0).getDrawingArray(0).getAnchorArray(0);
-            var second=document.getParagraphs().get(1).getCTP().getRArray(0).getDrawingArray(0).getAnchorArray(0);
-            assertEquals(3L,first.getRelativeHeight());
-            assertEquals(2L,second.getRelativeHeight());
+        String paragraph = "{\"type\":\"paragraph\",\"runs\":[{\"value\":\"Caption\"}]}";
+        try (var document=render("{\"type\":\"section\",\"children\":[" + paragraph + "," + top + "," + below + "]}")) {
+            assertEquals(1, document.getParagraphs().size());
+            var target = document.getParagraphs().getFirst();
+            assertEquals("Caption", target.getText());
+            var first = target.getCTP().getRArray(1).getDrawingArray(0).getAnchorArray(0);
+            var second = target.getCTP().getRArray(2).getDrawingArray(0).getAnchorArray(0);
+            assertTrue(first.getRelativeHeight() > second.getRelativeHeight());
+            assertTrue(second.getRelativeHeight() >= 251658240);
             assertTrue(first.getAllowOverlap());
             assertTrue(!first.getBehindDoc());
+            assertTrue(!first.getLayoutInCell());
             assertTrue(first.isSetWrapNone());
             assertEquals(1080000,first.getPositionH().getPosOffset());
             assertEquals(6840000,first.getPositionV().getPosOffset());

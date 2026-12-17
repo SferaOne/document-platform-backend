@@ -3,6 +3,10 @@ package io.mioasis.document.api;
 import com.fasterxml.jackson.databind.JsonNode;
 import io.mioasis.document.model.Json;
 import io.mioasis.document.api.templates.TemplateService;
+import io.mioasis.document.api.templates.TemplateFormat;
+import io.mioasis.document.api.text.ExportFormat;
+import io.mioasis.document.api.text.DocumentLayoutTextConverter;
+import io.mioasis.document.api.text.TextToolException;
 import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -13,6 +17,18 @@ import java.util.*;
 @RequestMapping("/api/v1/editor")
 public class EditorPreviewController {
  private final ScenarioPipeline pipeline = new ScenarioPipeline();
+ private final TextDocumentPipeline text;
+
+ public EditorPreviewController(TextDocumentPipeline text) {
+  this.text = text;
+ }
+
+ @ExceptionHandler(TextToolException.class)
+ public ResponseEntity<?> toolUnavailable(TextToolException error) {
+  return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
+   .body(Map.of("code",error.code(),"message",error.getMessage()));
+ }
+
  @ExceptionHandler(IllegalArgumentException.class)
  public ResponseEntity<?> invalid(IllegalArgumentException error) {
   String text = error.getMessage() == null ? "INVALID_INPUT" : error.getMessage();
@@ -30,9 +46,16 @@ public class EditorPreviewController {
   return new ScenarioRepository.Scenario("editor-draft", t, payload.path("data"), payload.path("meta"),
     payload.path("style"), payload.path("canvas"), payload.path("assets"));
  }
+ @PostMapping("/convert/{format}")
+ public DocumentLayoutTextConverter.Conversion convert(@PathVariable String format,@RequestBody JsonNode payload) {
+  return DocumentLayoutTextConverter.convert(payload,TemplateFormat.parse(format));
+ }
  @PostMapping("/validate")
  public Object validate(@RequestBody Input input) {
   JsonNode payload = input.payload();
+  if(TemplateFormat.from(payload)!=TemplateFormat.JSON){
+   return textDiagnostics(text.validate(payload,input.data()));
+  }
   if(payload == null || !payload.isObject() || !payload.path("layout").isObject())
    throw new IllegalArgumentException("TEMPLATE_PAYLOAD_INVALID: layout object required");
   var issues = new ArrayList<LayoutValidator.Issue>();
@@ -44,19 +67,44 @@ public class EditorPreviewController {
   return Map.of("valid",issues.isEmpty(),"checkedStage","source+resolved-layout","issues",issues);
  }
  @PostMapping("/resolve")
- public JsonNode resolve(@RequestBody Input input) {
+ public Object resolve(@RequestBody Input input) {
+  if(TemplateFormat.from(input.payload())!=TemplateFormat.JSON)return text.resolve(input.payload(),input.data());
   var selected = scenario(input.payload());
   return pipeline.resolve(selected,input.data());
  }
- @PostMapping(value="/render/{format}",produces={"application/pdf","application/vnd.openxmlformats-officedocument.wordprocessingml.document"})
+ @PostMapping("/render/{format}")
  public ResponseEntity<byte[]> render(@PathVariable String format,@RequestBody Input input) {
-  if(!"pdf".equals(format) && !"docx".equals(format))throw new IllegalArgumentException("RENDER_FORMAT_UNSUPPORTED: "+format);
+  var output=ExportFormat.parse(format);
+  if(TemplateFormat.from(input.payload())!=TemplateFormat.JSON){
+   return attachment(output,text.render(input.payload(),input.data(),output));
+  }
+  output.requireJsonSupport();
   var selected = scenario(input.payload());
   var resolved = pipeline.resolve(selected,input.data());
   var model = pipeline.compose(selected,resolved);
-  byte[] output = "pdf".equals(format) ? pipeline.pdf(model) : pipeline.docx(model);
-  MediaType type = "pdf".equals(format) ? MediaType.APPLICATION_PDF :
-   MediaType.parseMediaType("application/vnd.openxmlformats-officedocument.wordprocessingml.document");
-  return ResponseEntity.ok().contentType(type).body(output);
+  byte[] bytes = output==ExportFormat.PDF ? pipeline.pdf(model) : pipeline.docx(model);
+  return ResponseEntity.ok().contentType(output.mediaType()).body(bytes);
+ }
+
+ @PostMapping("/validate-source")
+ public Object validateSource(@RequestBody TextDocumentPipeline.Resolved resolved) {
+  return textDiagnostics(text.validate(resolved));
+ }
+
+ private Map<String,Object> textDiagnostics(List<LayoutValidator.Issue> issues) {
+  return Map.of("valid",issues.isEmpty(),"checkedStage","resolved-text","issues",issues);
+ }
+
+ @PostMapping("/export/{format}")
+ public ResponseEntity<byte[]> export(@PathVariable String format,@RequestBody TextDocumentPipeline.Resolved resolved) {
+  var output=ExportFormat.parse(format);
+  return attachment(output,text.export(resolved,output));
+ }
+
+ private ResponseEntity<byte[]> attachment(ExportFormat format,byte[] bytes) {
+  return ResponseEntity.ok().contentType(format.mediaType())
+   .header(HttpHeaders.CONTENT_DISPOSITION,"attachment; filename=\"document."+format.extension()+"\"")
+   .header("Content-Security-Policy","sandbox")
+   .body(bytes);
  }
 }

@@ -11,7 +11,7 @@
 
 ## Template payload
 
-`payload` is an object containing `layout` (JSON AST) and optional `resources`, `canvas`, `style`, `meta`, `assets`, `data` objects. All are snapshotted together. `resources` provides embedded included JSON fragments by filename. External file paths and floating includes are unsupported. Images may be passed as data URIs through assets. JSON AST only for DB-based templates; YAML scenarios still work via the fixture API.
+`payload` is an object containing `layout` (JSON AST) and optional `resources`, `canvas`, `style`, `meta`, `assets`, `data` objects. All are snapshotted together. `resources` provides embedded included JSON fragments by filename. External file paths and floating includes are unsupported. Images may be passed as data URIs through assets. This is the JSON Layout contract. PMD and Typst payloads use [migration V2 and their own source fields](TEXT-TEMPLATE-FORMATS.md). YAML scenarios still work via the fixture API.
 
 Example payload:
 

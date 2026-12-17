@@ -23,7 +23,9 @@ final class ContainerRenderer implements BlockRenderer {
         if(explicitWidth>0)context=context.withAvailableWidth(Math.min(explicitWidth,context.availableWidthMm()));
         String direction = block.path("format").path("direction").asText("vertical");
         if (direction.equals("vertical")) {
-            for (JsonNode child : children) context.render(child);
+            var scope = context.container();
+            for (JsonNode child : children) scope.render(child);
+            if (!children.isEmpty()) context.adoptFlow(scope);
             return;
         }
         if (!direction.equals("horizontal")) throw new IllegalArgumentException("CONTAINER_DIRECTION_INVALID: " + direction);

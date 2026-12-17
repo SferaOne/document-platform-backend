@@ -9,7 +9,11 @@ import java.math.BigInteger;
 final class TableCellWriter {
     private TableCellWriter() { }
     static void write(XWPFTableCell cell, JsonNode cellNode, JsonNode tableFormat, BlockContext context) {
-        JsonNode format = cellNode.path("format");
+        format(cell, cellNode.path("format"), tableFormat);
+        for (JsonNode child : cellNode.path("children")) context.render(child);
+    }
+
+    static void format(XWPFTableCell cell, JsonNode format, JsonNode tableFormat) {
         String bg = format.path("backgroundColor").asText(tableFormat.path("backgroundColor").asText(""));
         if (!bg.isBlank()) properties(cell).addNewShd().setFill(bg.replace("#", ""));
         double padding = format.path("paddingMm").asDouble(tableFormat.path("paddingMm").asDouble(1.5));
@@ -31,7 +35,6 @@ final class TableCellWriter {
             CTVerticalJc v = properties(cell).isSetVAlign() ? properties(cell).getVAlign() : properties(cell).addNewVAlign();
             v.setVal(vertical.equals("middle") || vertical.equals("center") ? STVerticalJc.CENTER : vertical.equals("bottom") ? STVerticalJc.BOTTOM : STVerticalJc.TOP);
         }
-        for (JsonNode child : cellNode.path("children")) context.render(child);
     }
     static CTTcPr properties(XWPFTableCell cell) {
         return cell.getCTTc().isSetTcPr() ? cell.getCTTc().getTcPr() : cell.getCTTc().addNewTcPr();

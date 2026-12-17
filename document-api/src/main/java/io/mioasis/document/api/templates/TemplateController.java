@@ -2,6 +2,9 @@ package io.mioasis.document.api.templates;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import io.mioasis.document.api.ScenarioPipeline;
+import io.mioasis.document.api.TextDocumentPipeline;
+import io.mioasis.document.api.text.ExportFormat;
+import org.springframework.beans.factory.annotation.Autowired;
 import io.mioasis.document.api.LayoutValidator;
 import io.mioasis.document.api.SourceLayoutValidator;
 import io.mioasis.document.api.StyleInspector;
@@ -13,11 +16,13 @@ import org.springframework.web.bind.annotation.*;
 import java.util.*;
 
 @RestController @RequestMapping("/api/v1/templates")
-@Tag(name="Templates", description="PostgreSQL templates: immutable published version or active version, same document pipeline as /scenarios")
+@Tag(name="Templates", description="PostgreSQL templates with immutable JSON Layout, PMD or Typst versions")
 public class TemplateController {
  private final TemplateService templates;
  private final ScenarioPipeline pipeline=new ScenarioPipeline();
- public TemplateController(TemplateService templates){this.templates=templates;}
+ private final TextDocumentPipeline text;
+ @Autowired
+ public TemplateController(TemplateService templates,TextDocumentPipeline text){this.templates=templates;this.text=text;}
  public record Create(String code,String name,String description,JsonNode payload){}
  public record Metadata(String name,String description,long expectedRevision){}
  public record Publish(String comment,String actor,long expectedDraftRevision){}
@@ -46,6 +51,8 @@ public class TemplateController {
  @Operation(summary="Validate source AST and resolved layout from a published PostgreSQL template")
  public Object validate(@PathVariable UUID id,@RequestParam(required=false) Long version,@RequestBody(required=false) JsonNode data){
   var selected=snapshot(id,version);
+  if(TemplateFormat.from(selected.payload())!=TemplateFormat.JSON)
+   return diagnostics(id,selected,"resolved-text",text.validate(selected.payload(),data));
   var scenario=templates.asScenario(id,selected);
   var issues=new ArrayList<LayoutValidator.Issue>();
   issues.addAll(new SourceLayoutValidator().inspect(scenario.template().path("source")));
@@ -65,9 +72,10 @@ public class TemplateController {
     "count",usages.size(),"unsupportedCount",unsupported,"usages",usages);
  }
  @PostMapping("/{id}/resolve")
- @Operation(summary="Resolve JSON Layout using data from the selected PostgreSQL template version and request overrides")
- public JsonNode resolve(@PathVariable UUID id,@RequestParam(required=false) Long version,@RequestBody(required=false) JsonNode data){
+ @Operation(summary="Resolve the layout or text source using the selected version and request overrides")
+ public Object resolve(@PathVariable UUID id,@RequestParam(required=false) Long version,@RequestBody(required=false) JsonNode data){
   var selected=snapshot(id,version);
+  if(TemplateFormat.from(selected.payload())!=TemplateFormat.JSON)return text.resolve(selected.payload(),data);
   return pipeline.resolve(templates.asScenario(id,selected),data);
  }
  @PostMapping("/{id}/compose")
@@ -76,17 +84,23 @@ public class TemplateController {
   var selected=snapshot(id,version);var scenario=templates.asScenario(id,selected);
   return pipeline.compose(scenario,pipeline.resolve(scenario,data));
  }
- @PostMapping(value="/{id}/render/{format}",produces={"application/pdf","application/vnd.openxmlformats-officedocument.wordprocessingml.document"})
- @Operation(summary="Render PDF or DOCX from an active or explicitly selected PostgreSQL template version")
+ @PostMapping("/{id}/render/{format}")
+ @Operation(summary="Export a published template version to PDF, DOCX, HTML or XLSX, depending on its source format")
  public ResponseEntity<byte[]> render(@PathVariable UUID id,@PathVariable String format,@RequestParam(required=false) Long version,@RequestBody(required=false) JsonNode data){
-  // Fail on an unsupported format before loading or composing the document.
-  if(!"pdf".equals(format)&&!"docx".equals(format))throw new IllegalArgumentException("RENDER_FORMAT_UNSUPPORTED: "+format);
-  var selected=snapshot(id,version);var scenario=templates.asScenario(id,selected);
-  var model=pipeline.compose(scenario,pipeline.resolve(scenario,data));
-  MediaType media="pdf".equals(format)?MediaType.APPLICATION_PDF:MediaType.parseMediaType("application/vnd.openxmlformats-officedocument.wordprocessingml.document");
-  byte[] bytes="pdf".equals(format)?pipeline.pdf(model):pipeline.docx(model);
-  return ResponseEntity.ok().contentType(media)
+  var output=ExportFormat.parse(format);
+  var selected=snapshot(id,version);
+  byte[] bytes;
+  if(TemplateFormat.from(selected.payload())==TemplateFormat.JSON){
+   output.requireJsonSupport();
+   var scenario=templates.asScenario(id,selected);
+   var model=pipeline.compose(scenario,pipeline.resolve(scenario,data));
+   bytes=output==ExportFormat.PDF?pipeline.pdf(model):pipeline.docx(model);
+  }else{
+   bytes=text.render(selected.payload(),data,output);
+  }
+  return ResponseEntity.ok().contentType(output.mediaType())
    .header(HttpHeaders.CONTENT_DISPOSITION,"attachment; filename=\"template-"+id+"-v"+selected.number()+"."+format+"\"")
+   .header("Content-Security-Policy","sandbox")
    .header("X-Template-Id",id.toString())
    .header("X-Template-Version",Long.toString(selected.number()))
    .header("X-Template-Version-Id",selected.id().toString())

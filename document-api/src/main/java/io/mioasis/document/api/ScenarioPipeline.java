@@ -56,7 +56,7 @@ public final class ScenarioPipeline {
    return " \""+text.replace('\n',' ').replace('\r',' ')+"\"";
   }
  private static JsonNode mergeObjects(JsonNode base,JsonNode override){
-  if(override==null||override.isNull()||(override.isObject()&&override.isEmpty()))return base==null||base.isNull()?Json.object():base;
+  if(override==null||override.isNull()||(override.isObject()&&override.isEmpty()))return base==null||base.isNull()||base.isMissingNode()?Json.object():base;
   if(base==null||!base.isObject()||!override.isObject())return override;
   ObjectNode result=base.deepCopy();
   for(var entry:override.properties()){

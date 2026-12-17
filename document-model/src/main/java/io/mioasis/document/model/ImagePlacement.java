@@ -6,7 +6,34 @@ import com.fasterxml.jackson.databind.JsonNode;
 public record ImagePlacement(String mode, String anchor, String layer, String wrap,
                              String horizontalAlign, String verticalAlign,
                              double xOffsetMm, double yOffsetMm, double rotationDeg, double opacity) {
-    /** DOCX DrawingML relativeHeight: larger values draw above smaller ones. */
+    public static boolean isOverlay(JsonNode node) {
+        return "image".equals(node.path("type").asText())
+            && "overlay".equals(node.path("format").path("placement").path("mode").asText());
+    }
+
+    public static boolean anchorsToScope(JsonNode node) {
+        if (!isOverlay(node)) return false;
+        String anchor = node.path("format").path("placement").path("anchor").asText("cell");
+        return "cell".equals(anchor) || "container".equals(anchor);
+    }
+
+    public double leftMm(double areaWidthMm, double imageWidthMm) {
+        return xOffsetMm + alignedOffset(horizontalAlign, areaWidthMm - imageWidthMm);
+    }
+
+    public double topMm(double areaHeightMm, double imageHeightMm) {
+        return yOffsetMm + alignedOffset(verticalAlign, areaHeightMm - imageHeightMm);
+    }
+
+    private static double alignedOffset(String align, double availableMm) {
+        return switch (align) {
+            case "center" -> availableMm / 2;
+            case "right", "bottom" -> availableMm;
+            default -> 0;
+        };
+    }
+
+    /** Larger values draw above smaller ones within the same layer. */
     public static long zIndex(JsonNode image) {
         JsonNode value=image.path("format").path("placement").path("zIndex");
         if(value.isMissingNode())return 251658240L;

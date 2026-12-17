@@ -1,6 +1,6 @@
 package io.mioasis.document.pdf;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import java.util.List;
 import io.mioasis.document.model.DocumentModel;
 import io.mioasis.document.model.CanvasGeometry;
 
@@ -15,7 +15,13 @@ public final class FoDocumentBuilder {
         this.dispatcher = dispatcher;
     }
 
+    record Layout(String fo, List<FoContext.Overlay> overlays) {}
+
     public String build(DocumentModel documentModel) {
+        return layout(documentModel).fo();
+    }
+
+    Layout layout(DocumentModel documentModel) {
         CanvasGeometry page = CanvasGeometry.from(documentModel.canvas());
         double width = page.pageWidthMm();
         double height = page.pageHeightMm();
@@ -33,9 +39,10 @@ public final class FoDocumentBuilder {
                 .append(FoEscape.escape(PdfFonts.defaultFamily()))
                 .append("\" font-size=\"11pt\">");
 
-        new FoContext(out, dispatcher, page.contentWidthMm()).render(documentModel.root());
+        var context = new FoContext(out, dispatcher, page.contentWidthMm());
+        context.render(documentModel.root());
 
         out.append("</fo:flow></fo:page-sequence></fo:root>");
-        return out.toString();
+        return new Layout(out.toString(), context.overlays());
     }
 }
