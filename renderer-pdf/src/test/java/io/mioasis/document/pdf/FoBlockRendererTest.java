@@ -53,13 +53,18 @@ class FoBlockRendererTest {
 
     @Test
     void rendersTableSpansAndFormatting() throws Exception {
-        String fo = render("""
+        var root = Json.M.readTree("""
                 {"type":"table","columnWidthsMm":[40,60],
                  "rows":[{"cells":[{"colSpan":2,"rowSpan":2,"format":{"backgroundColor":"#DDEEFF","verticalAlign":"center"},
                                     "children":[{"type":"paragraph","runs":[{"value":"Общее"}]}]}]},
                          {"cells":[]},
                          {"cells":[{"children":[]},{}]}]}
                 """);
+        var document = new io.mioasis.document.model.DocumentModel("0.3", Json.object(), root, Json.object());
+        var renderer = new PdfRenderer();
+        String fo = renderer.toFo(document);
+        byte[] pdf = renderer.render(document);
+        assertEquals("%PDF-", new String(pdf, 0, 5, java.nio.charset.StandardCharsets.US_ASCII));
 
         assertTrue(fo.contains("<fo:table-column column-width=\"40.0mm\"/>"), fo);
         assertTrue(fo.contains("number-columns-spanned=\"2\""), fo);

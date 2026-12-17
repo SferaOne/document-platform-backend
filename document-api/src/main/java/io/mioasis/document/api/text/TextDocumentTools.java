@@ -48,13 +48,16 @@ public final class TextDocumentTools {
     private final String pmd;
     private final String typst;
     private final String pandoc;
+    private final String pdftotext;
 
     public TextDocumentTools(@Value("${DOCUMENT_PMD_COMMAND:pmd}") String pmd,
                              @Value("${DOCUMENT_TYPST_COMMAND:typst}") String typst,
-                             @Value("${DOCUMENT_PANDOC_COMMAND:pandoc}") String pandoc) {
+                             @Value("${DOCUMENT_PANDOC_COMMAND:pandoc}") String pandoc,
+                             @Value("${DOCUMENT_PDFTOTEXT_COMMAND:pdftotext}") String pdftotext) {
         this.pmd = pmd;
         this.typst = typst;
         this.pandoc = pandoc;
+        this.pdftotext = pdftotext;
     }
 
     public static String prepareSource(TemplateFormat format, String source) {
@@ -73,6 +76,14 @@ public final class TextDocumentTools {
         }
         return source.substring(0, offset) + TYPST_DEFAULT_FONT_MARKER
             + "#set text(font: \"" + DocumentFonts.defaultFamily().name() + "\")\n" + body;
+    }
+
+    public String extractPdfText(byte[] pdf) {
+        return inWorkspace(TemplateFormat.JSON, "", (directory, input) -> {
+            Files.write(directory.resolve("input.pdf"), pdf);
+            Path output = execute(directory, pdftotext, "-layout", "-enc", "UTF-8", "input.pdf", "-");
+            return new String(read(output), StandardCharsets.UTF_8);
+        });
     }
 
     public void validate(TemplateFormat format, String source) {

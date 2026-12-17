@@ -58,6 +58,14 @@ public class TemplateStore {
     versionId,id,number,source.json(),digest,comment,actor,source.format(),source.text());
  }
  public Version version(UUID templateId,long number){get(templateId);return db.query("select id,version_number,payload::text as payload,content_sha256,comment,created_by,source_format,source_text from document_template_version where template_id=? and version_number=?",rs->{if(!rs.next())throw new IllegalArgumentException("TEMPLATE_VERSION_NOT_FOUND: "+number);return new Version((UUID)rs.getObject(1),rs.getLong(2),readPayload(rs),rs.getString(4),rs.getString(5),rs.getString(6));},templateId,number);}
+ public Optional<JsonNode> latestCanonicalVersion(UUID templateId) {
+  return db.query("""
+   select payload::text as payload,source_format,source_text
+   from document_template_version
+   where template_id=? and (source_format='json' or jsonb_exists(payload,'jsonOrigin'))
+   order by version_number desc limit 1
+   """, rs -> rs.next() ? Optional.of(readPayload(rs)) : Optional.<JsonNode>empty(), templateId);
+ }
  public List<Map<String,Object>> versions(UUID templateId){get(templateId);return db.query("select id,version_number,content_sha256,comment,created_by,created_at,source_format from document_template_version where template_id=? order by version_number desc",(rs,n)->{Map<String,Object> m=new LinkedHashMap<>();m.put("id",rs.getObject(1));m.put("number",rs.getLong(2));m.put("sha256",rs.getString(3));m.put("comment",rs.getString(4));m.put("createdBy",rs.getString(5));m.put("createdAt",rs.getTimestamp(6).toInstant());m.put("format",rs.getString(7));return m;},templateId);}
  public void activate(UUID templateId,UUID versionId){db.update("update document_template set active_version_id=?,lock_revision=lock_revision+1,updated_at=now() where id=? and deleted_at is null",versionId,templateId);}
  public boolean delete(UUID id,long revision){return db.update("update document_template set deleted_at=now(),lock_revision=lock_revision+1,updated_at=now() where id=? and lock_revision=? and deleted_at is null",id,revision)==1;}

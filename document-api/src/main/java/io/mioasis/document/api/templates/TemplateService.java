@@ -54,6 +54,13 @@ public class TemplateService {
   store.activate(id,snapshot.id());return store.get(id);
  }
  public TemplateStore.Version version(UUID id,long number){return store.version(id,number);}
+ public Optional<JsonNode> canonicalReference(UUID id) {
+  JsonNode draft = store.draft(id).payload();
+  if (TemplateFormat.from(draft) == TemplateFormat.JSON || draft.has(TemplateJsonOrigin.FIELD)) {
+   return Optional.of(draft);
+  }
+  return store.latestCanonicalVersion(id);
+ }
  public List<Map<String,Object>> versions(UUID id){return store.versions(id);}
  public TemplateStore.Version active(UUID id){var template=store.get(id);if(template.activeVersionId()==null)throw new IllegalArgumentException("TEMPLATE_NOT_PUBLISHED");
   return store.versions(id).stream().filter(m->template.activeVersionId().equals(m.get("id"))).findFirst().map(m->store.version(id,((Number)m.get("number")).longValue())).orElseThrow(()->new IllegalStateException("ACTIVE_VERSION_MISSING"));}
@@ -74,8 +81,10 @@ public class TemplateService {
    if(p.path("source").asText().indexOf(0)>=0)
     throw new IllegalArgumentException("TEMPLATE_PAYLOAD_INVALID: text source contains NUL");
    TextTemplateProcessor.validateResources(p.path("resources"));
+   TemplateJsonOrigin.validate(p);
    return;
   }
+  if(p.has(TemplateJsonOrigin.FIELD))throw new IllegalArgumentException("TEMPLATE_JSON_ORIGIN_INVALID: expected a text template");
   if(p.has("source")||!p.path("layout").isObject())throw new IllegalArgumentException("TEMPLATE_PAYLOAD_INVALID: layout object required");
   var issues=new SourceLayoutValidator().inspect(p.path("layout"));
   if(!issues.isEmpty())throw new IllegalArgumentException("TEMPLATE_SOURCE_INVALID: "+issues.get(0).code()+" at "+issues.get(0).path());

@@ -452,7 +452,7 @@ public final class DocumentLayoutTextConverter {
         if (minimum > 0 && cell.path("rowSpan").asInt(1) == 1) {
             usesTypstRowMinimum = true;
             double border = f.path("borderWidthPt").asDouble(tableFormat.path("borderWidthPt").asDouble(0.5));
-            content = "#dp-row-min(" + mmRounded(minimum + border * 25.4 / 72) + ")[\n" + content + "]\n";
+            content = "#dp-row-min(" + mm(minimum + border * 25.4 / 72) + ")[\n" + content + "]\n";
         } else if (minimum > 0) {
             warn("TYPST_ROW_HEIGHT", path, "Уточните высоту строк с объединением по вертикали.");
         }
@@ -572,7 +572,7 @@ public final class DocumentLayoutTextConverter {
         double height = row.path("heightMm").asDouble();
         if (columns.rowGuide()) {
             slots.add("");
-            if (height > 0) alignmentRules.put(PMD_ROW_GUIDE, "padding-bottom: " + mmRounded(height + cellInsetsMm) + ";");
+            if (height > 0) alignmentRules.put(PMD_ROW_GUIDE, "padding-bottom: " + mm(height + cellInsetsMm) + ";");
         } else if (height > 0) {
             warn("PMD_ROW_GEOMETRY", path, "Проверьте высоту строк из подключаемого фрагмента.");
         }
@@ -805,9 +805,12 @@ public final class DocumentLayoutTextConverter {
     private static String decimal(double number) {
         return java.math.BigDecimal.valueOf(number).stripTrailingZeros().toPlainString();
     }
-    private static String mmRounded(double size) { return mm(Math.round(size * 1000) / 1000.0); }
-    private static String mm(double size) { return decimal(size) + "mm"; }
-    private static String pt(double size) { return decimal(size) + "pt"; }
+    private static String length(double size, String unit) {
+        return java.math.BigDecimal.valueOf(size).setScale(3, java.math.RoundingMode.HALF_UP)
+            .stripTrailingZeros().toPlainString() + unit;
+    }
+    private static String mm(double size) { return length(size, "mm"); }
+    private static String pt(double size) { return length(size, "pt"); }
     private static String align(String value) {
         return switch (value) { case "right", "center" -> value; default -> "left"; };
     }

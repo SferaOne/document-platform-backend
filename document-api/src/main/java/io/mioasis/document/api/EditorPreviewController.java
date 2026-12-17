@@ -9,18 +9,24 @@ import io.mioasis.document.api.text.DocumentLayoutTextConverter;
 import io.mioasis.document.api.text.TextToolException;
 import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
+import org.springframework.web.multipart.MultipartFile;
+import java.io.IOException;
 import java.util.*;
 
-/** Stateless editor operations. Never creates or modifies a published template. */
+/** Read-only editor operations. */
 @RestController
 @RequestMapping("/api/v1/editor")
 public class EditorPreviewController {
  private final ScenarioPipeline pipeline = new ScenarioPipeline();
  private final TextDocumentPipeline text;
+ private final TemplateExchange exchange;
+ private final TemplateService templates;
 
- public EditorPreviewController(TextDocumentPipeline text) {
+ public EditorPreviewController(TextDocumentPipeline text, TemplateExchange exchange, TemplateService templates) {
   this.text = text;
+  this.exchange = exchange;
+  this.templates = templates;
  }
 
  @ExceptionHandler(TextToolException.class)
@@ -47,9 +53,24 @@ public class EditorPreviewController {
     payload.path("style"), payload.path("canvas"), payload.path("assets"));
  }
  @PostMapping("/convert/{format}")
- public DocumentLayoutTextConverter.Conversion convert(@PathVariable String format,@RequestBody JsonNode payload) {
-  return DocumentLayoutTextConverter.convert(payload,TemplateFormat.parse(format));
+ public DocumentLayoutTextConverter.Conversion convert(@PathVariable String format,
+   @RequestParam(required=false) UUID templateId,@RequestBody JsonNode payload) {
+  return exchange.convert(payload,TemplateFormat.parse(format),
+   () -> templateId == null ? Optional.empty() : templates.canonicalReference(templateId));
  }
+
+ @PostMapping(path="/import/{format}",consumes=MediaType.MULTIPART_FORM_DATA_VALUE)
+ public DocumentLayoutTextConverter.Conversion importTemplate(@PathVariable String format,@RequestParam("file") MultipartFile file) throws IOException {
+  if(file.getSize()>TemplateExchange.MAX_UPLOAD_BYTES) throw new MaxUploadSizeExceededException(TemplateExchange.MAX_UPLOAD_BYTES);
+  return exchange.importFile(file.getOriginalFilename(),file.getBytes(),TemplateFormat.parse(format));
+ }
+
+ @ExceptionHandler(MaxUploadSizeExceededException.class)
+ public ResponseEntity<?> uploadTooLarge() {
+  return ResponseEntity.status(HttpStatus.PAYLOAD_TOO_LARGE).body(Map.of(
+   "code","IMPORT_FILE_TOO_LARGE","message","Максимальный размер файла — 10 МБ."));
+ }
+
  @PostMapping("/validate")
  public Object validate(@RequestBody Input input) {
   JsonNode payload = input.payload();

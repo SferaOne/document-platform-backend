@@ -30,9 +30,18 @@ final class FoTableRenderer implements FoBlockRenderer {
         }
         if (fmt.path("keepTogether").asBoolean(false)) context.append(" keep-together.within-page=\"always\"");
         context.append(">");
-        if (widths.isArray()) for (JsonNode width : widths)
+        for (JsonNode width : widths) {
             context.append("<fo:table-column column-width=\"").append(width.asDouble()).append("mm\"/>");
+        }
         JsonNode rows = table.path("rows");
+        // A row entirely covered by earlier row spans still needs a cell in FOP.
+        // Reserve a zero-width column so that cell does not overlap the merged grid.
+        for (JsonNode row : rows) {
+            if (row.path("cells").isEmpty()) {
+                context.append("<fo:table-column column-width=\"0mm\"/>");
+                break;
+            }
+        }
         int headers = table.path("headerRows").asInt(0);
         // FOP requires a nonempty table body. If every row is a header,
         // render those rows once as the body; there is nothing to repeat.
@@ -54,6 +63,10 @@ final class FoTableRenderer implements FoBlockRenderer {
         if (heightMm > 0) context.append(" height=\"").append(heightMm).append("mm\"");
         if (row.path("keepTogether").asBoolean(false)) context.append(" keep-together.within-page=\"always\"");
         context.append(">");
+        if (row.path("cells").isEmpty()) {
+            context.append("<fo:table-cell column-number=\"").append(Integer.toString(widths.size() + 1))
+                .append("\"><fo:block/></fo:table-cell>");
+        }
         int column = 0;
         for (JsonNode cell : row.path("cells")) {
             while (column < widths.size() && occupied[rowNumber][column]) column++;
